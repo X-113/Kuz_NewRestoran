@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'ctg.css' %}">
+    <link rel="stylesheet" href="{% static 'food.css' %}">
+
+    <title>Chiroyli Restoran {% block title %}{% endblock %} </title>
+
+</head>
+<body>
+    <header>
+        <h1>Resto Uz</h1>
+        <p>Eng mazali taomlar Faqat Bizda!</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="{% url 'home' %}">Barchasi</a></li>
+
+            {% if request.user.is_anonymous %}
+                <li><a href="{% url 'registr' %}">Ro'yxatdan O'tish</a></li>
+                <li><a href="{% url 'login' %}">Login</a></li>
+            {% else %}
+                <li><a href="{% url 'add-ctg' %}">Kategoriya Qo'shish</a></li>
+                <li><a href="{% url 'add-food' %}">Ovqat Qo'shish</a></li>
+                <li><a onclick="logout()">Logout</a></li>
+            {% endif %}
+
+        </ul>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        <p>© 2025 Chiroyli Restoran. Barcha huquqlar metalanguage.</p>
+    </footer>
+
+
+    <script>
+        function logout(){
+            let conf = confirm("Rostdan ham chiqasizmi?")
+            if(conf === true){
+                window.location.href = "{% url 'logout' %}";
+            }
+
+        }
+
+    </script>
+
+
+
+
+
+</body>
+</html>
